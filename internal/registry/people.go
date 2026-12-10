@@ -48,7 +48,7 @@ func people() []Tool {
 			Build: func(a Args) Invocation {
 				// Drop the banner, skipped-module lines and the upstream proxy-affiliate and web-app ads.
 				cmd := "set -o pipefail; user-scanner -e " + shellword.Quote(a.S("email")) + " </dev/null | " +
-					fromLine("Checking email", `\[~\]|partner=|Tip: Route|user-scanner\.app`)
+					fromLine("Checking email", `\[~\]|partner=|\?ref=|Tested provider|Tip: Route|user-scanner\.app`)
 				return Invocation{Argv: []string{"/bin/bash", "-c", cmd}, Target: a.S("email")}
 			},
 		},

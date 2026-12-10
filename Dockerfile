@@ -13,7 +13,7 @@
 # Kali image carries no Go build toolchain for the server itself. Runs on the
 # native BUILDPLATFORM and cross-compiles to TARGETARCH (CGO off) — fast on both
 # Apple Silicon (arm64) and amd64 hosts, no emulation for the Go build.
-FROM --platform=$BUILDPLATFORM golang:1.27.4 AS gobuild
+FROM --platform=$BUILDPLATFORM golang:1.27.5 AS gobuild
 ARG TARGETOS TARGETARCH
 WORKDIR /build
 COPY go.mod go.sum ./
@@ -69,7 +69,7 @@ RUN apt-get update \
 # venv holds pip-only tools: maigret and user-scanner. user-scanner is
 # pinned — a fast-moving single-maintainer project.
 RUN python3 -m venv --system-site-packages "$VIRTUAL_ENV" \
-    && pip install --no-cache-dir maigret user-scanner==1.5.2.5 \
+    && pip install --no-cache-dir maigret user-scanner==1.5.2.7 \
     # user-scanner would check PyPI and prompt for updates on every call
     && sed -i 's/"auto_update_status": true/"auto_update_status": false/' \
         "$VIRTUAL_ENV"/lib/python3*/site-packages/user_scanner/config.json \
